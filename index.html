@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHM Cerveza Artesanal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0b0b0b;color:#fff;scroll-behavior:smooth}
+
+nav{position:fixed;width:100%;top:0;display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);z-index:1000}
+nav a{color:#ccc;margin:0 10px;text-decoration:none;font-size:14px;transition:0.3s}
+nav a:hover{color:#d4a017}
+nav button{border:1px solid #d4a017;background:transparent;color:#d4a017;padding:6px 14px;border-radius:20px;transition:0.3s}
+nav button:hover{background:#d4a017;color:#000}
+
+header{height:100vh;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.9)),url('hero.jpg') center/cover no-repeat}
+.hero-left{max-width:500px;animation:fadeUp 1s ease forwards}
+.hero-left h1{font-family:'Playfair Display';font-size:4rem;line-height:1}
+.hero-left h1 span{color:#d4a017}
+.hero-left p{margin-top:15px;color:#aaa}
+.hero-buttons{margin-top:20px}
+.hero-buttons button{margin-right:10px;padding:10px 20px;border-radius:25px;border:none;transition:0.3s}
+.hero-buttons .primary{background:#d4a017;color:#000}
+.hero-buttons .primary:hover{transform:scale(1.05)}
+.hero-buttons .secondary{background:transparent;border:1px solid #fff;color:#fff}
+.hero-buttons .secondary:hover{background:#fff;color:#000}
+
+.hero-right{max-width:300px;animation:fadeUp 1.5s ease forwards}
+.hero-right p{color:#aaa}
+.badge{margin-top:15px;color:#d4a017}
+
+section{padding:80px 20px;max-width:1000px;margin:auto}
+
+.fade-item{opacity:0;transform:translateY(40px);transition:all 0.8s}
+.fade-item.show{opacity:1;transform:translateY(0)}
+
+#historia{background:#e8dfcf;max-width:none;padding:100px 20px}
+
+.historia-container{max-width:1000px;margin:auto;color:#2c1d10}
+.history-hero{text-align:center;margin-bottom:40px}
+.history-hero h1{font-family:'Playfair Display';font-size:3rem}
+.history-hero h1 span{color:#d4a017}
+
+.history-wrapper{padding:20px}
+.history-wrapper p{margin-bottom:15px;line-height:1.6}
+
+.history-box{background:linear-gradient(135deg,#3b2414,#5a3a22);color:#f5e9dc;padding:20px;border-radius:10px;margin:20px 0;transition:0.3s}
+.history-box:hover{transform:scale(1.02)}
+.history-box h3{color:#d4a017;margin-bottom:10px}
+.history-box li{margin:8px 0}
+
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#111;border-radius:10px;overflow:hidden;transition:0.4s;cursor:pointer}
+.card:hover{transform:translateY(-8px) scale(1.02)}
+.card img{width:100%;height:200px;object-fit:cover;transition:0.4s}
+.card:hover img{transform:scale(1.1)}
+.card-content{padding:10px}
+
+.review{background:#111;padding:15px;border-radius:10px;margin-bottom:15px;transition:0.3s}
+
+/* NUEVA SECCIÓN OPINIONES PRO */
+.opiniones-container{max-width:1100px;margin:auto}
+.opiniones-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:40px}
+.opiniones-title small{color:#d4a017;border:1px solid #d4a017;padding:5px 12px;border-radius:20px}
+.opiniones-title h2{font-family:'Playfair Display';font-size:2.5rem;margin-top:10px}
+.opiniones-title h2 span{color:#d4a017}
+.opiniones-score{text-align:center}
+.opiniones-score h3{font-size:2rem;color:#d4a017}
+.opiniones-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.opinion-card{background:#111;padding:20px;border-radius:12px;transition:0.3s}
+.opinion-card:hover{transform:translateY(-5px) scale(1.02)}
+.opinion-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.avatar{width:35px;height:35px;border-radius:50%;background:#d4a017;color:#000;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.name{font-weight:bold}
+.username{font-size:12px;color:#aaa}
+.stars{color:#d4a017;margin:5px 0}
+.review:hover{transform:scale(1.03)}
+.stars{color:#d4a017}
+
+input,textarea{width:100%;padding:10px;margin:8px 0;background:#111;border:none;color:#fff}
+footer{text-align:center;padding:30px;background:#000;color:#777}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:768px){
+header{flex-direction:column;justify-content:center;text-align:center}
+.hero-right{margin-top:20px}
+.hero-left h1{font-size:2.5rem}
+nav{flex-direction:column;gap:10px}
+}
+
+/* Filtros catálogo */
+.filter-btn{
+  background:transparent;
+  border:1px solid #444;
+  color:#ccc;
+  padding:8px 14px;
+  border-radius:20px;
+  margin:5px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.filter-btn:hover{
+  border-color:#d4a017;
+  color:#d4a017;
+}
+
+.filter-btn.active{
+  background:#d4a017;
+  color:#000;
+  border-color:#d4a017;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div style="display:flex;align-items:center;gap:8px">
+<img src="logo.png" alt="MHM Logo" style="height:40px">
+<div style="color:#d4a017;font-weight:bold">MHM</div>
+</div>
+<div>
+<a href="#inicio">Inicio</a>
+<a href="#historia">Historia</a>
+<a href="#catalogo">Catálogo</a>
+<a href="#opiniones">Opiniones</a>
+<a href="#contacto">Contacto</a>
+</div>
+<button>Comprar</button>
+</nav>
+
+<header id="inicio">
+<div class="hero-left">
+<h1>Cerveza <br><span>Artesanal</span><br>MHM</h1>
+<p>Más que cerveza, una experiencia entre amigos</p>
+<div class="hero-buttons">
+<button class="primary" onclick="document.getElementById('catalogo').scrollIntoView()">Ver catálogo</button>
+<button class="secondary" onclick="document.getElementById('historia').scrollIntoView()">Historia</button>
+</div>
+</div>
+
+<div class="hero-right">
+<p>Hecho con fuego, amistad y paciencia</p>
+<p style="color:#d4a017">Desde el asado hasta tu vaso.</p>
+<div class="badge">★★★★★ +500 clientes satisfechos</div>
+</div>
+</header>
+
+<section id="historia">
+<div class="historia-container">
+<div class="history-hero">
+<small style="color:#d4a017">NUESTRA HISTORIA</small>
+<h1>Tres amigos,<br><span>un fuego</span><br>y la pinta perfecta</h1>
+</div>
+
+<div class="history-wrapper">
+<p class="fade-item" data-delay="0">MHM no nació en una oficina, ni en una reunión de marketing. Nació donde nacen las mejores ideas: al lado de un fuego.</p>
+
+<p class="fade-item" data-delay="200">Somos tres amigos de toda la vida. De esos que tienen anécdotas que ya contamos mil veces pero que nos siguen haciendo reír como la primera vez. Nuestra historia se resume en un ritual que no se negocia: los viernes. Para nosotros, el fin de semana arranca cuando se prende el fuego, se pone el asado y nos juntamos a cocinar.</p>
+
+<p class="fade-item" data-delay="400">Lo que empezó como una excusa para vernos y experimentar entre charlas, se convirtió en nuestra pasión. Entre vuelta y vuelta a la carne, fuimos puliendo recetas, probando lúpulos y buscando ese sabor que nos represente.</p>
+
+<div class="history-box">
+<h3>MHM es eso:</h3>
+<ul style="list-style:none;padding-left:0">
+<li>❤️ Es la amistad que resiste el paso del tiempo.</li>
+<li>🍴 Es el valor de lo artesanal hecho con paciencia.</li>
+<li>🍺 Es el brindis que cierra una semana larga.</li>
+</ul>
+</div>
+
+<p class="fade-item" data-delay="600">No pretendemos ser una cerveza más. Queremos que en cada sorbo de MHM sientas lo mismo que nosotros cada viernes: la calidez de un buen asado, la complicidad de una charla entre amigos y el placer de compartir algo bien hecho.</p>
+
+<p class="fade-item" data-delay="800" style="text-align:center;color:#d4a017;font-weight:bold">Bienvenidos a nuestra mesa. Bienvenidos a MHM.</p>
+</div>
+</div>
+</section>
+
+<section id="catalogo" style="text-align:center">
+
+<small style="color:#d4a017;border:1px solid #d4a017;padding:5px 12px;border-radius:20px">
+CATÁLOGO
+</small>
+
+<h2 style="font-family:'Playfair Display';font-size:2.5rem;margin-top:15px">
+Nuestras <br><span style="color:#d4a017">Cervezas Artesanales</span>
+</h2>
+
+<p style="color:#aaa;margin-top:10px">
+Cada lote es único, hecho con paciencia y pasión. Encontrá tu favorita.
+</p>
+
+<div style="margin:25px 0">
+<button class="filter-btn active">Todos</button>
+<button class="filter-btn">Lager</button>
+<button class="filter-btn">IPA</button>
+<button class="filter-btn">Stout</button>
+<button class="filter-btn">Red Ale</button>
+<button class="filter-btn">Wheat Beer</button>
+<button class="filter-btn">Porter</button>
+</div>
+<div class="catalog-grid">
+
+<div id="product-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);justify-content:center;align-items:center;z-index:2000">
+<div style="background:#111;padding:30px;border-radius:10px;max-width:400px;color:#fff">
+<h2 id="modal-title"></h2>
+<p id="modal-desc"></p>
+<p id="modal-extra"></p>
+<button onclick="closeModal()" style="margin-top:10px;background:#d4a017;border:none;padding:10px">Cerrar</button>
+</div>
+</div>
+
+<div class="card" onclick="openModal('MHM Golden Lager','Suave y refrescante','Graduación: 4.8%')"><img src="lager.jpg"><div class="card-content"><h3>Lager</h3></div></div>
+<div class="card" onclick="openModal('MHM Fuego IPA','Intensa y aromática','Graduación: 6.5%')"><img src="ipa.jpg"><div class="card-content"><h3>IPA</h3></div></div>
+<div class="card" onclick="openModal('MHM Noche Stout','Oscura y cremosa','Graduación: 7.2%')"><img src="stout.jpg"><div class="card-content"><h3>Stout</h3></div></div>
+
+</div>
+</section>
+
+<section id="opiniones">
+
+<div class="opiniones-container">
+
+<div class="opiniones-header">
+
+<div class="opiniones-title">
+<small>LO QUE DICEN NUESTROS AMIGOS</small>
+<h2>Opiniones reales <br><span>de gente real</span></h2>
+</div>
+
+<div class="opiniones-score">
+<h3>4.9</h3>
+<div class="stars">★★★★★</div>
+<p style="color:#aaa">+200 reseñas</p>
+</div>
+
+</div>
+
+<div class="opiniones-grid">
+
+<div class="opinion-card">
+<div class="opinion-header">
+<div class="avatar">RF</div>
+<div>
+<div class="name">Rodrigo Fernández</div>
+<div class="username">@rodri_asador</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<p>"La Fuego IPA es una locura. La probé en el asado del sábado y todos me preguntaron dónde la había conseguido."</p>
+</div>
+
+<div class="opinion-card">
+<div class="opinion-header">
+<div class="avatar">VG</div>
+<div>
+<div class="name">Valentina Gómez</div>
+<div class="username">@vale_foodie</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<p>"La Noche Stout me voló la cabeza. Nunca pensé que una cerveza artesanal local pudiera tener tanto cuerpo."</p>
+</div>
+
+<div class="opinion-card">
+<div class="opinion-header">
+<div class="avatar">MH</div>
+<div>
+<div class="name">Martín Herrera</div>
+<div class="username">@martin_bbq</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<p>"Somos clientes fijos. La Golden Lager con el asado es una combinación perfecta."</p>
+</div>
+
+<div class="opinion-card">
+<div class="opinion-header">
+<div class="avatar">LR</div>
+<div>
+<div class="name">Lucía Ramírez</div>
+<div class="username">@lu_cervecera</div>
+</div>
+</div>
+<div class="stars">★★★★☆</div>
+<p>"La Ámbar Roja tiene un equilibrio increíble. Muy recomendable."</p>
+</div>
+
+<div class="opinion-card">
+<div class="opinion-header">
+<div class="avatar">DM</div>
+<div>
+<div class="name">Diego Morales</div>
+<div class="username">@diegomorales_ok</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<p>"Empecé con la Wheat y ya no puedo parar. Tiene un sabor espectacular."</p>
+</div>
+
+<div class="opinion-card">
+<div class="opinion-header">
+<div class="avatar">CV</div>
+<div>
+<div class="name">Carolina Vega</div>
+<div class="username">@caro_vega</div>
+</div>
+</div>
+<div class="stars">★★★★★</div>
+<p>"La Porter es mi favorita. Tiene ese ahumado que te transporta directo al asado."</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="sobre-nosotros" style="background:linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.9)),url('about.jpg') center/cover no-repeat;padding:100px 20px">
+
+<div class="fade-item" style="max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
+
+<div class="fade-item" data-delay="0" style="max-width:400px">
+<small style="color:#d4a017;border:1px solid #d4a017;padding:5px 12px;border-radius:20px">SOBRE NOSOTROS</small>
+<h2 style="font-family:'Playfair Display';font-size:3rem;margin-top:15px">
+Somos <br><span style="color:#d4a017">MHM</span>
+</h2>
+<button style="margin-top:20px;background:#fff;color:#000;padding:10px 20px;border-radius:25px;border:none;cursor:pointer">Conocenos más</button>
+</div>
+
+<div style="max-width:500px">
+<p class="fade-item" data-delay="200" style="color:#ccc">Artesanal, honesto y hecho con fuego.</p>
+<p class="fade-item" data-delay="300" style="color:#d4a017;margin-bottom:20px">Cada lote es único, como cada viernes.</p>
+
+<div style="display:flex;gap:15px;flex-wrap:wrap">
+
+<div class="fade-item" data-delay="400" style="background:rgba(255,255,255,0.05);padding:20px;border-radius:10px;flex:1;min-width:120px;text-align:center;backdrop-filter:blur(10px)">
+<p style="font-size:20px">🔥</p>
+<h4>Pasión</h4>
+<p style="font-size:12px;color:#aaa">Cada receta nace del amor por la cerveza</p>
+</div>
+
+<div class="fade-item" data-delay="500" style="background:rgba(255,255,255,0.05);padding:20px;border-radius:10px;flex:1;min-width:120px;text-align:center;backdrop-filter:blur(10px)">
+<p style="font-size:20px">👥</p>
+<h4>Amistad</h4>
+<p style="font-size:12px;color:#aaa">Hecha entre amigos, para compartir</p>
+</div>
+
+<div class="fade-item" data-delay="600" style="background:rgba(255,255,255,0.05);padding:20px;border-radius:10px;flex:1;min-width:120px;text-align:center;backdrop-filter:blur(10px)">
+<p style="font-size:20px">🍃</p>
+<h4>Artesanal</h4>
+<p style="font-size:12px;color:#aaa">Sin atajos, sin industriales</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contacto" style="background:#e8dfcf;padding:100px 20px;max-width:none;margin:0">
+
+<div class="fade-item" style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+
+<!-- IZQUIERDA -->
+<div class="fade-item" data-delay="0" style="flex:1;min-width:280px;color:#2c1d10">
+
+<small style="color:#a8741a;border:1px solid #a8741a;padding:5px 12px;border-radius:20px">
+CONTACTO
+</small>
+
+<h2 style="font-family:'Playfair Display';font-size:2.8rem;margin-top:15px">
+Escribinos
+</h2>
+
+<p style="margin:15px 0;color:#5a4633">
+¿Querés hacer un pedido, una consulta o simplemente charlar sobre cerveza? Estamos acá.
+</p>
+
+<div style="margin-top:25px;display:flex;flex-direction:column;gap:15px">
+
+<div>📸 <b>Instagram</b><br><small>@cerveza.mhm</small></div>
+<div>📱 <b>WhatsApp</b><br><small>+54 9 11 0000-0000</small></div>
+<div>📘 <b>Facebook</b><br><small>Cerveza Artesanal MHM</small></div>
+<div>📍 <b>Ubicación</b><br><small>Mendoza, Argentina</small></div>
+
+</div>
+
+</div>
+
+<!-- DERECHA -->
+<div class="fade-item" data-delay="200" style="flex:1;min-width:300px">
+
+<div style="background:#f5f5f5;padding:30px;border-radius:15px">
+
+<label style="color:#2c1d10">Nombre completo</label>
+<input placeholder="Tu nombre" style="background:#fff;color:#000;border:1px solid #ddd">
+
+<label style="color:#2c1d10">Email</label>
+<input placeholder="tu@email.com" style="background:#fff;color:#000;border:1px solid #ddd">
+
+<label style="color:#2c1d10">Mensaje</label>
+<textarea placeholder="¿En qué te podemos ayudar?" style="background:#fff;color:#000;border:1px solid #ddd"></textarea>
+
+<button style="margin-top:15px;width:100%;background:linear-gradient(90deg,#3b2414,#5a3a22);color:#d4a017;padding:12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:0.3s">
+Enviar mensaje
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<footer>
+<p>© 2026 MHM</p>
+</footer>
+
+<script>
+const items=document.querySelectorAll('.fade-item');
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+setTimeout(()=>{e.target.classList.add('show')}, e.target.dataset.delay || 0);
+}
+})
+});
+items.forEach(el=>obs.observe(el));
+
+function openModal(title,desc,extra){
+document.getElementById('modal-title').innerText=title;
+document.getElementById('modal-desc').innerText=desc;
+document.getElementById('modal-extra').innerText=extra;
+document.getElementById('product-modal').style.display='flex';
+}
+
+function closeModal(){
+document.getElementById('product-modal').style.display='none';
+}
+</script>
+
+</body>
+</html>
+
